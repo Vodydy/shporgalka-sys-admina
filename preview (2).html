@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdminHub Ultimate</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:260px;
+background:#0b1220;
+padding:25px;
+border-right:1px solid rgba(255,255,255,0.08);
+position:fixed;
+left:0;
+top:0;
+height:100vh;
+overflow-y:auto;
+z-index:1000;
+}
+
+.logo{
+font-size:38px;
+font-weight:bold;
+color:#00e5ff;
+margin-bottom:25px;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+padding:16px;
+border-radius:14px;
+background:#111827;
+transition:0.3s;
+font-size:18px;
+font-weight:bold;
+}
+
+.menu a:hover{
+background:#00e5ff33;
+transform:translateX(5px);
+}
+
+.main{
+flex:1;
+padding:35px;
+margin-left:260px;
+}
+
+.hero{
+background:#0b1220;
+padding:55px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,0.08);
+margin-bottom:35px;
+}
+
+.hero h1{
+font-size:58px;
+max-width:850px;
+line-height:1.1;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+color:#cbd5e1;
+line-height:1.8;
+max-width:800px;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 25px;
+border:none;
+border-radius:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.primary{
+background:#00e5ff;
+color:black;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+gap:25px;
+}
+
+.card{
+background:#0b1220;
+padding:25px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#00e5ff55;
+}
+
+.card h2{
+font-size:32px;
+margin-bottom:20px;
+}
+
+.links{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.links a{
+text-decoration:none;
+color:white;
+background:#111827;
+padding:14px;
+border-radius:14px;
+transition:0.3s;
+}
+
+.links a:hover{
+background:#00e5ff22;
+transform:translateX(5px);
+}
+
+.open-btn{
+margin-top:18px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:#1e293b;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.open-btn:hover{
+background:#00e5ff;
+color:black;
+}
+
+.section-title{
+font-size:44px;
+margin-bottom:25px;
+margin-top:30px;
+}
+
+.command-section{
+margin-top:60px;
+}
+
+@media(max-width:1000px){
+.container{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+height:auto;
+position:relative;
+}
+
+.main{
+margin-left:0;
+}
+
+.hero h1{
+font-size:42px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div class="logo">AdminHub</div>
+
+<div class="menu">
+<a href="#home">🏠 Главная</a>
+<a href="#categories">📚 Руководство</a>
+<a href="#commands">💻 Справка по командам терминала</a>
+</div>
+
+</div>
+
+<div class="main">
+
+<section class="hero" id="home">
+
+<h1>Современный портал для системных и сетевых администраторов</h1>
+
+<p>
+Быстрый доступ к официальным документациям BaseALT, EcoRouter,
+Windows Server, Docker, Ideco и InfoTeCS.
+</p>
+
+<div class="buttons">
+
+<button class="btn primary"
+onclick="window.open('https://www.basealt.ru/documentation')">
+Открыть документации
+</button>
+
+</div>
+
+</section>
+
+<section id="categories">
+<h2 class="section-title">Категории</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>🖥️ BaseALT</h2>
+
+<div class="links">
+
+<a href="https://www.basealt.ru/alt-server/" target="_blank">Альт Сервер</a>
+<a href="https://www.basealt.ru/alt-domain/" target="_blank">Альт Домен</a>
+<a href="https://www.freeipa.org/page/Documentation" target="_blank">FreeIPA</a>
+<a href="https://wiki.samba.org/index.php/Main_Page" target="_blank">Samba DC</a>
+<a href="https://www.freedesktop.org/wiki/Software/systemd/" target="_blank">systemd</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://www.basealt.ru/documentation')">
+Открыть документацию
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🌐 EcoRouter</h2>
+
+<div class="links">
+
+<a href="https://docs.ecorouter.ru/" target="_blank">BGP</a>
+<a href="https://docs.ecorouter.ru/" target="_blank">OSPF</a>
+<a href="https://docs.ecorouter.ru/" target="_blank">VRRP</a>
+<a href="https://docs.ecorouter.ru/" target="_blank">ACL</a>
+<a href="https://docs.ecorouter.ru/" target="_blank">MPLS</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://docs.ecorouter.ru')">
+Открыть документацию
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🪟 Windows</h2>
+
+<div class="links">
+
+<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank">Active Directory</a>
+<a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-top" target="_blank">DNS</a>
+<a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top" target="_blank">DHCP</a>
+<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview" target="_blank">GPO</a>
+<a href="https://learn.microsoft.com/en-us/powershell/" target="_blank">PowerShell</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://learn.microsoft.com/en-us/windows-server/')">
+Открыть документацию
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>⚙️ DevOps</h2>
+
+<div class="links">
+
+<a href="https://docs.docker.com/" target="_blank">Docker</a>
+<a href="https://kubernetes.io/docs/" target="_blank">Kubernetes</a>
+<a href="https://nginx.org/en/docs/" target="_blank">Nginx</a>
+<a href="https://docs.ansible.com/" target="_blank">Ansible</a>
+<a href="https://docs.gitlab.com/ee/ci/" target="_blank">CI/CD</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://docs.docker.com')">
+Открыть документацию
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🛡️ Ideco</h2>
+
+<div class="links">
+
+<a href="https://ideco.ru/" target="_blank">Ideco NGFW</a>
+<a href="https://ideco.ru/products/ideco-utm/" target="_blank">Ideco UTM</a>
+<a href="https://ideco.ru/products/ideco-vpn/" target="_blank">Ideco VPN</a>
+<a href="https://ideco.ru/" target="_blank">Ideco Center</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://ideco.ru')">
+Открыть документацию
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🔐 InfoTeCS</h2>
+
+<div class="links">
+
+<a href="https://infotecs.ru/products/vipnet-client/" target="_blank">ViPNet Client</a>
+<a href="https://infotecs.ru/products/vipnet-coordinator/" target="_blank">ViPNet Coordinator</a>
+<a href="https://infotecs.ru/products/vipnet-pki/" target="_blank">ViPNet PKI</a>
+<a href="https://infotecs.ru/products/" target="_blank">ViPNet TIAS</a>
+
+</div>
+
+<button class="open-btn"
+onclick="window.open('https://infotecs.ru/products/')">
+Открыть документацию
+</button>
+
+</div>
+
+</div>
+</section>
+
+<section class="command-section" id="commands">
+<h2 class="section-title">Шпаргалки команд</h2>
+
+<div class="grid">
+
+<div class="card">
+<h2>🐧 Linux / BaseALT</h2>
+
+<div class="links">
+<a href="#">pwd — показать текущую папку</a>
+<a href="#">ls -la — показать файлы</a>
+<a href="#">cd /home — перейти в папку</a>
+<a href="#">mkdir test — создать папку</a>
+<a href="#">touch file.txt — создать файл</a>
+<a href="#">rm file.txt — удалить файл</a>
+<a href="#">rm -rf test — удалить папку</a>
+<a href="#">cp file1 file2 — копировать файл</a>
+<a href="#">mv file1 /home — переместить файл</a>
+<a href="#">sudo apt install nginx — установить пакет</a>
+<a href="#">sudo apt remove nginx — удалить пакет</a>
+<a href="#">systemctl status sshd — статус службы</a>
+<a href="#">systemctl restart nginx — перезапуск службы</a>
+<a href="#">ip a — IP адреса</a>
+<a href="#">ping 8.8.8.8 — проверка сети</a>
+<a href="#">journalctl -xe — просмотр логов</a>
+<a href="#">top — мониторинг процессов</a>
+<a href="#">df -h — место на диске</a>
+<a href="#">free -m — использование RAM</a>
+</div>
+
+</div>
+
+<div class="card">
+<h2>🪟 Windows CMD / PowerShell</h2>
+
+<div class="links">
+<a href="#">dir — показать файлы</a>
+<a href="#">cd C:\Users — перейти в папку</a>
+<a href="#">mkdir test — создать папку</a>
+<a href="#">del file.txt — удалить файл</a>
+<a href="#">rmdir test — удалить папку</a>
+<a href="#">copy file1 file2 — копировать файл</a>
+<a href="#">move file1 D:\ — переместить файл</a>
+<a href="#">ipconfig — IP адреса</a>
+<a href="#">ping 8.8.8.8 — проверка сети</a>
+<a href="#">tasklist — список процессов</a>
+<a href="#">taskkill /PID 1234 /F — убить процесс</a>
+<a href="#">sfc /scannow — проверка системы</a>
+<a href="#">net user — пользователи</a>
+<a href="#">Get-Service — службы PowerShell</a>
+<a href="#">Restart-Service sshd — рестарт службы</a>
+<a href="#">Get-Process — процессы PowerShell</a>
+<a href="#">Get-EventLog System — системные логи</a>
+<a href="#">shutdown /r /t 0 — перезагрузка</a>
+<a href="#">systeminfo — информация о системе</a>
+</div>
+
+</div>
+
+</div>
+</section>
+
+</div>
+
+</div>
+
+</body>
+</html>
